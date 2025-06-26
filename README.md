@@ -1,38 +1,111 @@
-# sv
+# SvelteKit Docker Example 🚀
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+おしゃれな Hello, World を表示する SvelteKit アプリケーションの Docker 化サンプルです。
 
-## Creating a project
+## 特徴 ✨
 
-If you're seeing this, you've probably already done this step. Congrats!
+- 🌍 美しい Hello, World ページ
+- 🐳 Docker での本番環境対応
+- 🎨 Tailwind CSS を使用したモダンなデザイン
+- 🚀 SvelteKit の SSR (Server-Side Rendering) 対応
+- 📱 レスポンシブデザイン
 
+## 技術スタック 🛠️
+
+- **Frontend**: SvelteKit v2 + Tailwind CSS v4
+- **Runtime**: Node.js 20
+- **Containerization**: Docker (Multi-stage build)
+- **Adapter**: @sveltejs/adapter-node
+
+## 開発環境での起動 💻
+
+### 前提条件
+- Node.js 20+
+- npm
+
+### セットアップ
 ```bash
-# create a new project in the current directory
-npx sv create
+# 依存関係のインストール
+npm install
 
-# create a new project in my-app
-npx sv create my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
+# 開発サーバー起動
 npm run dev
 
-# or start the server and open the app in a new browser tab
+# ブラウザで自動的に開く場合
 npm run dev -- --open
 ```
 
-## Building
+開発サーバーは http://localhost:5173 で起動します。
 
-To create a production version of your app:
+## Docker での実行 🐳
 
+### ビルドと起動
 ```bash
-npm run build
+# Docker イメージをビルド
+./docker/build.sh
+
+# コンテナを起動
+./docker/run.sh
 ```
 
-You can preview the production build with `npm run preview`.
+Docker コンテナは http://localhost:3000 で起動します。
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+### Docker コマンド
+```bash
+# コンテナの状態確認
+docker ps
+
+# ログの確認
+docker logs -f sveltekit-app
+
+# コンテナの停止
+docker stop sveltekit-app
+
+# コンテナの削除
+docker rm sveltekit-app
+```
+
+## ビルド 🔨
+
+```bash
+# 本番用ビルド
+npm run build
+
+# ビルド結果のプレビュー
+npm run preview
+```
+
+## プロジェクト構成 📁
+
+```
+.
+├── docker/
+│   ├── Dockerfile          # Docker イメージ定義
+│   ├── build.sh           # ビルドスクリプト
+│   ├── run.sh             # 起動スクリプト
+│   └── config.sh          # 設定ファイル
+├── src/
+│   ├── routes/
+│   │   ├── +layout.svelte # レイアウト
+│   │   └── +page.svelte   # メインページ
+│   ├── app.html           # HTML テンプレート
+│   └── app.css            # グローバル CSS
+├── static/                # 静的ファイル
+├── package.json
+├── svelte.config.js       # SvelteKit 設定
+└── README.md
+```
+
+## 開発 🛠️
+
+### コードの変更
+- `src/routes/+page.svelte`: メインページの編集
+- `src/app.css`: グローバルスタイルの編集
+- `svelte.config.js`: SvelteKit の設定
+
+### スタイリング
+このプロジェクトは Tailwind CSS v4 を使用しています。独自の CSS は最小限に抑え、Tailwind のユーティリティクラスを活用してください。
+
+## ライセンス 📄
+
+MIT License
